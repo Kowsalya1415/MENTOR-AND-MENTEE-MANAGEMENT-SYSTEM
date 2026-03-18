@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="My Mentees">
+        <template if:true={mentees}>
+            <lightning-datatable
+                key-field="Id"
+                data={mentees}
+                columns={columns}
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+        </template>
+    </lightning-card>
+</template>

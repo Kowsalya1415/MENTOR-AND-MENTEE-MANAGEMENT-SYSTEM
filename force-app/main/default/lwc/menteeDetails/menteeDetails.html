@@ -1,0 +1,40 @@
+<template>
+
+    <!-- Show only when data is available -->
+    <template if:true={mentee}>
+        <lightning-card title="Mentee Details">
+
+            <p class="slds-p-horizontal_small">
+                <b>Name:</b> {mentee.Name}
+            </p>
+
+            <p class="slds-p-horizontal_small">
+                <b>Email:</b> {mentee.Email__c}
+            </p>
+
+            <p class="slds-p-horizontal_small">
+                <b>Department:</b> {mentee.Department__c}
+            </p>
+
+            <p class="slds-p-horizontal_small">
+                <b>CGPA:</b> {mentee.CGPA__c}
+            </p>
+
+            <div class="slds-p-around_medium">
+                <lightning-button 
+                    label="Generate Monthly Report"
+                    onclick={createReport}>
+                </lightning-button>
+            </div>
+
+        </lightning-card>
+    </template>
+
+    <!-- Optional Loading Message -->
+    <template if:false={mentee}>
+        <div class="slds-p-around_medium">
+            Loading Mentee Details...
+        </div>
+    </template>
+
+</template>
